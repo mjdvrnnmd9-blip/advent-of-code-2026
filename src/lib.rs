@@ -6,7 +6,7 @@ use std::fs;
 use std::collections::HashMap;
 use std::hash::Hash;
 
-fn read_numbers_from_file(filepath: &str) -> Result<Vec<i64>, Box<dyn Error>> {
+pub fn read_numbers_from_file(filepath: &str) -> Result<Vec<i64>, Box<dyn Error>> {
     let contents = fs::read_to_string(filepath)?;
   
     let numbers: Vec<i64> = contents
@@ -18,7 +18,7 @@ fn read_numbers_from_file(filepath: &str) -> Result<Vec<i64>, Box<dyn Error>> {
     Ok(numbers)
 }
 
-fn count_elements<T: Eq + Hash>(list: &[T]) -> HashMap<&T, usize> {
+pub fn count_elements<T: Eq + Hash>(list: &[T]) -> HashMap<&T, usize> {
     let mut counts = HashMap::new();
     for item in list {
         *counts.entry(item).or_insert(0) += 1;
